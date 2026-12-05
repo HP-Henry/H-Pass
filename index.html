@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eef3fb">
+  <title>Your vault — H/Pass</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/app.css">
+</head>
+
+<body class="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)]">
+  <div class="min-h-screen md:grid md:grid-cols-[250px_1fr]">
+    <aside class="flex flex-col border-b border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-3 md:border-b-0 md:border-r md:px-4 md:py-5 md:sticky md:top-0 md:h-screen">
+      <div class="flex items-center justify-between gap-3 md:flex-col md:items-stretch md:gap-8">
+      <a href="/" class="flex shrink-0 items-center gap-2 px-1 md:gap-3 md:px-2"><img src="https://uploads.onecompiler.io/44vve7ux2/452ye6sg4/IMG_2197.jpeg" alt="H/Pass" class="h-9 w-9 rounded-xl object-cover md:h-10 md:w-10"><span class="font-[var(--font-heading)] text-lg font-extrabold md:text-xl">H/Pass</span></a>
+      <div class="flex min-w-0 items-center gap-2 rounded-2xl bg-[var(--color-bg)] p-2 md:gap-3 md:p-3"><span id="avatar" class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--color-primary)] font-bold text-[var(--color-primary-contrast)] md:h-10 md:w-10">U</span>
+        <div class="min-w-0">
+          <p id="user-name" class="truncate text-sm font-bold">Your account</p>
+          <p id="user-email" class="truncate text-xs text-[var(--color-muted)]"></p>
+        </div>
+      </div>
+      </div>
+      <p class="mb-2 mt-3 hidden px-3 text-[10px] font-bold uppercase tracking-[.17em] text-[var(--color-muted)] md:mt-8 md:block">Your vault</p>
+      <nav class="mobile-vault-nav flex gap-1 overflow-x-auto pb-1 md:flex-col md:gap-0 md:overflow-visible md:pb-0" aria-label="Vault navigation">
+      <button id="vault-nav" class="side-link w-auto shrink-0 whitespace-nowrap md:w-full"><span>▦</span> All items <span id="item-count" class="ml-auto text-xs">0 saved items</span></button>
+      <button class="side-link w-auto shrink-0 whitespace-nowrap md:w-full" data-filter="password"><span>🔑</span> Passwords</button><button class="side-link w-auto shrink-0 whitespace-nowrap md:w-full" data-filter="website"><span>🌐</span> Web links</button><button class="side-link w-auto shrink-0 whitespace-nowrap md:w-full" data-filter="contact"><span>♧</span> Contacts</button><button class="side-link w-auto shrink-0 whitespace-nowrap md:w-full" data-filter="wifi"><span>⌁</span> Wi-Fi</button><button class="side-link w-auto shrink-0 whitespace-nowrap md:w-full" data-filter="twofa"><span>◉</span> Authenticators</button>
+      <button id="settings-btn" class="side-link w-auto shrink-0 whitespace-nowrap md:mt-6 md:w-full"><span>⚙</span> Settings &amp; account</button>
+      </nav>
+      <div class="mt-auto hidden rounded-2xl border border-[var(--color-line)] p-3 text-[10px] leading-4 text-[var(--color-muted)] md:block"><strong class="text-[var(--color-text)]">Browser-only preview</strong><br>Your entries are stored on this device and are not encrypted or synced. Do not save real secrets here.</div>
+      <button id="signout-btn" class="side-link mt-4"><span>↪</span> Sign out</button>
+      <div class="mt-3 hidden items-center gap-2 px-2 md:flex"><img src="https://uploads.onecompiler.io/44vve7ux2/avatar-1788171333186/IMG_1529.jpeg" alt="H/P Incorporated" class="h-7 w-7 rounded-lg object-cover"><span class="text-[10px] text-[var(--color-muted)]">H/P Incorporated</span></div>
+    </aside>
+    <main class="min-w-0 px-3 py-4 sm:px-6 sm:py-5 lg:px-10 lg:py-8">
+      <header class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold text-[var(--color-muted)]">YOUR PERSONAL SPACE</p>
+          <h1 id="page-title" class="mt-1 font-[var(--font-heading)] text-2xl font-extrabold sm:text-3xl">All your items</h1>
+        </div><button id="add-item-btn" class="w-full rounded-full bg-[var(--color-primary)] px-5 py-3 text-sm font-bold text-[var(--color-primary-contrast)] shadow-sm sm:w-auto">＋ Add new item</button>
+      </header>
+      <section id="items-panel" class="view-panel">
+        <section class="mt-6 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4 sm:p-5" aria-labelledby="link-tools-title">
+          <div class="flex flex-wrap items-start justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-[.12em] text-[var(--color-primary)]">Browse &amp; save</p><h2 id="link-tools-title" class="mt-1 font-bold">Link checker &amp; web viewer</h2><p class="mt-1 text-xs leading-5 text-[var(--color-muted)]">Check a URL’s format, save it as a bookmark, and preview sites that permit embedding.</p></div><button data-open="website" class="rounded-full border border-[var(--color-line)] px-4 py-2 text-xs font-bold">＋ Save a web link</button></div>
+          <form id="link-check-form" class="mt-4 flex flex-col gap-2 sm:flex-row"><input id="link-check-input" type="url" inputmode="url" placeholder="https://example.com" class="form-field mt-0 min-w-0 flex-1" aria-label="Website address to check"><button class="rounded-full bg-[var(--color-dark)] px-5 py-3 text-xs font-bold text-white">Check link</button></form>
+          <div id="link-check-result" class="mt-3 hidden rounded-xl bg-[var(--color-bg)] p-3 text-xs leading-5" aria-live="polite"></div>
+          <section id="web-viewer" class="mt-4 hidden overflow-hidden rounded-2xl border border-[var(--color-line)]" aria-label="Embedded web preview"><div class="flex flex-wrap items-center justify-between gap-2 bg-[var(--color-bg)] p-3"><div class="min-w-0"><p id="viewer-title" class="truncate text-sm font-bold">Preview</p><p id="viewer-address" class="truncate text-xs text-[var(--color-muted)]"></p></div><div class="flex gap-2"><a id="viewer-external" target="_blank" rel="noopener noreferrer" class="rounded-full border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2 text-xs font-bold">Open in new tab ↗</a><button id="viewer-close" type="button" class="rounded-full px-3 py-2 text-xs font-bold" aria-label="Close preview">Close</button></div></div><iframe id="viewer-frame" class="h-[min(65vh,560px)] w-full bg-white" title="Sandboxed website preview" sandbox="allow-forms allow-scripts" referrerpolicy="no-referrer"></iframe><p class="border-t border-[var(--color-line)] px-3 py-2 text-[10px] leading-4 text-[var(--color-muted)]">Sandboxed preview: some websites block embeds or may not work. For sign-in, payments, or sensitive actions, open the verified site in a separate tab.</p></section>
+        </section>
+        <div class="mt-5 grid gap-4 lg:grid-cols-[1fr_265px]">
+          <div class="min-w-0"><label class="flex items-center gap-3 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3"><span class="text-lg text-[var(--color-muted)]">⌕</span><input id="search-input" class="min-w-0 flex-1 bg-transparent text-sm outline-none" placeholder="Search your vault" aria-label="Search your vault"><kbd class="rounded-md border border-[var(--color-line)] px-2 py-1 text-[10px] text-[var(--color-muted)]">⌘ K</kbd></label>
+            <div class="mt-5 flex items-end justify-between">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[.14em] text-[var(--color-muted)]">Saved in this browser</p>
+                <p class="mt-1 text-sm text-[var(--color-muted)]">Your private collection, organized.</p>
+              </div><button data-open="twofa" class="text-xs font-bold text-[var(--color-primary)]">＋ Set up 2FA</button>
+            </div>
+            <div id="item-list" class="mt-4 grid gap-3"></div>
+            <div id="empty-state" class="mt-4 rounded-2xl border border-dashed border-[var(--color-line)] bg-[var(--color-surface)] px-6 py-12 text-center">
+              <div class="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[var(--color-bg)] text-2xl">🔐</div>
+              <h2 class="mt-4 font-bold">Your vault is ready for its first item</h2>
+              <p class="mt-2 text-sm text-[var(--color-muted)]">Add a password, contact, Wi-Fi network, or authenticator entry.</p><button data-open="password" class="mt-5 rounded-full bg-[var(--color-dark)] px-5 py-2.5 text-sm font-bold text-white">Add your first item</button>
+            </div>
+          </div>
+          <aside class="space-y-4">
+            <div class="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-[.12em] text-[var(--color-muted)]">Vault buddy</p>
+                  <p class="mt-1 text-sm font-bold">Pip is here to help</p>
+                </div><span class="text-xs text-[var(--color-muted)]">tap me!</span>
+              </div>
+              <div class="mt-4 flex justify-center rounded-xl bg-[var(--color-bg)] py-4">
+                <div id="mascot" class="mascot-shell" role="button" tabindex="0" aria-label="Make Pip jump">
+                  <div class="mascot-body"><span id="mascot-face" class="mascot-face">☺</span><span class="mascot-foot"></span></div>
+                </div>
+              </div>
+              <p id="pip-tip" class="mt-2 text-center text-xs leading-5 text-[var(--color-muted)]" aria-live="polite">Tip: use a different long password for every account.</p>
+            </div>
+            <div class="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4">
+              <h2 class="text-sm font-bold">Quick add</h2>
+              <div class="mt-3 grid grid-cols-2 gap-2"><button data-open="password" class="secondary-button">🔑 Password</button><button data-open="website" class="secondary-button">🌐 Web link</button><button data-open="contact" class="secondary-button">♧ Contact</button><button data-open="wifi" class="secondary-button">⌁ Wi-Fi</button><button data-open="twofa" class="secondary-button">◉ 2FA</button></div>
+            </div>
+            <section class="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4" aria-labelledby="security-title">
+              <div class="flex items-start justify-between gap-3">
+                <div><p class="text-xs font-bold uppercase tracking-[.12em] text-[var(--color-primary)]">Security checkup</p><h2 id="security-title" class="mt-1 text-sm font-bold">How safe is your vault?</h2></div>
+                <span aria-hidden="true" class="text-xl">🛡️</span>
+              </div>
+              <p class="mt-2 text-xs leading-5 text-[var(--color-muted)]">Check for short or reused saved passwords. This runs only in your browser.</p>
+              <button id="run-security-check" class="mt-3 w-full rounded-full bg-[var(--color-dark)] px-4 py-2.5 text-xs font-bold text-white">Run security check</button>
+              <div id="security-results" class="mt-3 hidden" aria-live="polite"></div>
+            </section>
+            <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs leading-5 text-amber-900"><strong>Demo safety note</strong><br>This vault is saved locally without encryption. Never store real passwords or financial details here.</div>
+          </aside>
+        </div>
+      </section>
+      <section id="settings-panel" class="view-panel hidden">
+        <div class="mt-7 grid max-w-4xl gap-5 lg:grid-cols-2">
+          <article class="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-6">
+            <p class="text-xs font-bold uppercase tracking-[.14em] text-[var(--color-primary)]">Personalize</p>
+            <h2 class="mt-2 font-[var(--font-heading)] text-xl font-extrabold">Appearance</h2>
+            <p class="mt-2 text-sm text-[var(--color-muted)]">Choose from 20 color schemes. Your selection stays in this browser.</p><label class="mt-5 block text-sm font-semibold">Color scheme<select id="palette-select" class="form-field"></select></label>
+            <div class="mt-4 flex gap-2"><span class="h-7 w-7 rounded-full bg-[var(--color-primary)]"></span><span class="h-7 w-7 rounded-full bg-[var(--color-accent)]"></span><span class="h-7 w-7 rounded-full bg-[var(--color-dark)]"></span></div>
+          </article>
+          <article class="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-6">
+            <p class="text-xs font-bold uppercase tracking-[.14em] text-[var(--color-primary)]">Safe personalization</p>
+            <h2 class="mt-2 font-[var(--font-heading)] text-xl font-extrabold">Experience editor</h2>
+            <p class="mt-2 text-sm leading-6 text-[var(--color-muted)]">Edit this small JSON theme palette to make the vault feel like yours. Only approved color values are applied; this does not run HTML or JavaScript.</p>
+            <label class="mt-4 block text-sm font-semibold" for="experience-editor">Editable theme source (JSON)</label>
+            <textarea id="experience-editor" rows="10" spellcheck="false" class="form-field font-mono text-xs leading-5" aria-describedby="experience-editor-help"></textarea>
+            <p id="experience-editor-help" class="mt-2 text-xs leading-5 text-[var(--color-muted)]">Use hex colors like #123abc. Safe keys: bg, surface, text, muted, line, primary, accent, dark.</p>
+            <div class="mt-3 flex flex-wrap gap-2"><button id="apply-experience" class="rounded-full bg-[var(--color-dark)] px-4 py-2.5 text-xs font-bold text-white">Apply changes</button><button id="reset-experience" class="rounded-full border border-[var(--color-line)] px-4 py-2.5 text-xs font-bold">Reset to selected scheme</button></div>
+            <p id="experience-status" class="mt-3 hidden text-xs font-semibold" aria-live="polite"></p>
+          </article>
+          <article class="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-6">
+            <p class="text-xs font-bold uppercase tracking-[.14em] text-[var(--color-primary)]">Accessibility</p>
+            <h2 class="mt-2 font-[var(--font-heading)] text-xl font-extrabold">Comfort &amp; feedback</h2>
+            <p class="mt-2 text-sm leading-6 text-[var(--color-muted)]">Tune contrast, text size, motion, and optional audio cues. These settings stay in this browser.</p>
+            <label class="mt-4 block text-sm font-semibold" for="contrast-mode">Contrast mode<select id="contrast-mode" class="form-field"><option value="standard">Standard</option><option value="high">High contrast</option><option value="dark">Dark high contrast</option></select></label>
+            <label class="mt-4 block text-sm font-semibold" for="text-size">Text size<select id="text-size" class="form-field"><option value="standard">Standard</option><option value="large">Large</option><option value="larger">Extra large</option></select></label>
+            <label class="mt-4 flex items-center gap-3 text-sm font-semibold"><input id="reduce-motion" type="checkbox" class="h-4 w-4 accent-[var(--color-primary)]"> Reduce animations</label>
+            <label class="mt-3 flex items-center gap-3 text-sm font-semibold"><input id="sound-cues" type="checkbox" class="h-4 w-4 accent-[var(--color-primary)]"> Play optional sound cues</label>
+            <p class="mt-3 text-xs leading-5 text-[var(--color-muted)]">Sound cues are off by default. Screen-reader support still depends on your device and browser.</p>
+          </article>
+          <article class="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-6">
+            <p class="text-xs font-bold uppercase tracking-[.14em] text-[var(--color-primary)]">Your account</p>
+            <h2 class="mt-2 font-[var(--font-heading)] text-xl font-extrabold">Account details</h2>
+            <div class="mt-5 space-y-3 text-sm">
+              <p><span class="text-[var(--color-muted)]">Name</span><br><strong id="settings-name"></strong></p>
+              <p><span class="text-[var(--color-muted)]">Email</span><br><strong id="settings-email"></strong></p>
+              <p><span class="text-[var(--color-muted)]">Created</span><br><strong id="settings-created"></strong></p>
+            </div><button id="settings-verify" class="mt-5 rounded-full border border-[var(--color-line)] px-4 py-2 text-xs font-bold">Email verification options</button>
+            <p class="mt-3 text-xs leading-5 text-[var(--color-muted)]">This demo cannot send verification emails or change your account password.</p>
+            <div class="mt-6 border-t border-[var(--color-line)] pt-5"><h3 class="font-bold text-rose-700">Delete account</h3><p class="mt-2 text-xs leading-5 text-[var(--color-muted)]">Permanently removes this local demo account, its vault entries, and saved preferences from this browser.</p><button id="delete-account-btn" class="mt-4 rounded-full border border-rose-300 px-4 py-2.5 text-xs font-bold text-rose-700 hover:bg-rose-50">Delete my account</button></div>
+          </article>
+          <article class="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-6">
+            <p class="text-xs font-bold uppercase tracking-[.14em] text-[var(--color-primary)]">Move your data</p>
+            <h2 class="mt-2 font-[var(--font-heading)] text-xl font-extrabold">Export &amp; import</h2>
+            <p class="mt-2 text-sm leading-6 text-[var(--color-muted)]">Download your entries as JSON or CSV, or restore a JSON export. Exported files are unencrypted—keep them private.</p>
+            <div class="mt-4 flex flex-wrap gap-2"><button id="export-json" class="rounded-full bg-[var(--color-dark)] px-4 py-2.5 text-xs font-bold text-white">Download JSON</button><button id="export-csv" class="rounded-full border border-[var(--color-line)] px-4 py-2.5 text-xs font-bold">Download CSV</button><label class="cursor-pointer rounded-full border border-[var(--color-line)] px-4 py-2.5 text-xs font-bold">Import JSON<input id="import-file" type="file" accept=".json,application/json" class="hidden"></label></div>
+          </article>
+          <article class="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-6">
+            <p class="text-xs font-bold uppercase tracking-[.14em] text-[var(--color-primary)]">Local storage</p>
+            <h2 class="mt-2 font-[var(--font-heading)] text-xl font-extrabold">Backup your vault</h2>
+            <p class="mt-2 text-sm leading-6 text-[var(--color-muted)]">Your entries stay in this browser on this device. They are not encrypted, synced, or recoverable if browser data is cleared.</p><button id="download-backup" class="mt-4 rounded-full bg-[var(--color-primary)] px-4 py-2.5 text-xs font-bold text-[var(--color-primary-contrast)]">Download a backup</button>
+          </article>
+        </div>
+      </section>
+      <footer class="mt-10 flex flex-wrap justify-between gap-3 border-t border-[var(--color-line)] py-5 text-xs text-[var(--color-muted)]"><span>H/Pass · H/P Incorporated</span><span><a href="/terms" class="underline">Terms</a> · <a href="/privacy" class="underline">Privacy</a></span></footer>
+    </main>
+  </div>
+  <button id="verify-corner" class="fixed bottom-0 left-0 z-30 h-8 w-8 rounded-tr-xl bg-[var(--color-dark)] text-xs font-bold text-white" title="Verification options" aria-label="Open verification options">·</button>
+  <div id="verify-panel" class="fixed bottom-10 left-3 z-40 hidden w-[min(340px,calc(100vw-24px))] rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5 shadow-2xl">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-[var(--color-primary)]">Email verification</p>
+        <h2 class="mt-1 font-bold">Verification options</h2>
+      </div><button onclick="document.getElementById('verify-panel').classList.add('hidden')" class="text-xl text-[var(--color-muted)]" aria-label="Close">×</button>
+    </div>
+    <p class="mt-2 text-xs leading-5 text-[var(--color-muted)]">Email delivery is not connected in this local demo. Enter a code or type 456 to skip the demo check.</p>
+    <form id="verify-form" class="mt-3 flex gap-2"><input id="verify-input" class="form-field mt-0 min-w-0" placeholder="Code or 456" aria-label="Verification code"><button class="shrink-0 rounded-xl bg-[var(--color-dark)] px-4 text-xs font-bold text-white">Continue</button></form>
+    <p id="verify-status" class="hidden mt-3 text-xs font-semibold"></p>
+  </div>
+  <div id="item-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/45 p-4">
+    <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[24px] border border-[var(--color-line)] bg-[var(--color-surface)] p-6 shadow-2xl sm:p-8">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-[var(--color-primary)]">Save to your vault</p>
+          <h2 id="item-modal-title" class="mt-1 font-[var(--font-heading)] text-2xl font-extrabold">Add an item</h2>
+        </div><button id="modal-close" class="grid h-9 w-9 place-items-center rounded-full bg-[var(--color-bg)] text-xl" aria-label="Close">×</button>
+      </div>
+      <form id="item-form" class="mt-6 space-y-4"><input id="item-type" name="type" type="hidden">
+        <div id="item-fields" class="space-y-4"></div>
+        <p class="rounded-xl bg-amber-50 p-3 text-xs leading-5 text-amber-900">This browser preview stores entries without encryption. Never enter real secrets.</p><button class="w-full rounded-full bg-[var(--color-primary)] px-5 py-3.5 text-sm font-bold text-[var(--color-primary-contrast)]">Save item</button>
+      </form>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true" class="fixed bottom-5 right-5 z-[60] hidden rounded-xl bg-[var(--color-dark)] px-4 py-3 text-sm font-semibold text-white shadow-xl"></div>
+  <script src="/vault.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,221 @@
+body {
+  font-family: var(--font-body);
+}
+
+html.a11y-large-text { font-size: 112.5%; }
+html.a11y-extra-large-text { font-size: 125%; }
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  scroll-behavior: auto !important;
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important;
+}
+
+html.a11y-large-text body,
+html.a11y-extra-large-text body { line-height: 1.55; }
+
+input,
+textarea,
+select {
+  color: var(--color-text);
+}
+
+.form-field {
+  display: block;
+  width: 100%;
+  margin-top: .45rem;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-surface);
+  padding: .75rem .85rem;
+  outline: none;
+  font-weight: 400;
+}
+
+.form-field:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+.side-link {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: .75rem;
+  border-radius: 12px;
+  padding: .72rem .85rem;
+  text-align: left;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  transition: .18s;
+}
+
+.side-link:hover,
+.side-link.active-filter {
+  background: color-mix(in srgb, var(--color-primary) 11%, var(--color-surface));
+  color: var(--color-text);
+}
+
+.vault-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--color-surface);
+  padding: 16px;
+}
+
+.item-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  place-items: center;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-primary) 13%, var(--color-surface));
+  font-size: 19px;
+}
+
+.item-icon.wifi {
+  background: #e8f5ed;
+}
+
+.item-icon.contact {
+  background: #f4ecff;
+}
+
+.item-icon.twofa {
+  background: #fff0e4;
+}
+
+.type-tag {
+  border-radius: 999px;
+  background: var(--color-bg);
+  padding: 3px 8px;
+  color: var(--color-muted);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+
+.icon-button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--color-muted);
+}
+
+.icon-button:hover {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.secondary-button {
+  flex: 1;
+  border: 1px solid var(--color-line);
+  border-radius: 11px;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.secondary-button:hover {
+  background: var(--color-bg);
+}
+
+.mascot-shell {
+  position: relative;
+  width: 72px;
+  height: 74px;
+  cursor: pointer;
+}
+
+.mascot-body {
+  position: absolute;
+  left: 7px;
+  top: 12px;
+  width: 58px;
+  height: 55px;
+  border: 3px solid #17345e;
+  border-radius: 20px 20px 17px 17px;
+  background: linear-gradient(145deg, #a5d6ff, #4c8ff5);
+  box-shadow: 0 8px 0 rgba(26, 53, 91, .13);
+}
+
+.mascot-body:before,
+.mascot-body:after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  width: 19px;
+  height: 21px;
+  border: 3px solid #17345e;
+  border-radius: 9px 9px 4px 4px;
+  background: #74b7ff;
+}
+
+.mascot-body:before {
+  left: 3px;
+  transform: rotate(-12deg);
+}
+
+.mascot-body:after {
+  right: 3px;
+  transform: rotate(12deg);
+}
+
+.mascot-face {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12px;
+  color: #102b4c;
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 38px;
+}
+
+.mascot-foot {
+  position: absolute;
+  bottom: -4px;
+  left: 18px;
+  width: 13px;
+  height: 10px;
+  border-radius: 0 0 8px 8px;
+  background: #17345e;
+  box-shadow: 23px 0 #17345e;
+}
+
+.mascot-jump {
+  animation: mascotJump .62s ease;
+}
+
+@keyframes mascotJump {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0)
+  }
+
+  35% {
+    transform: translateY(-25px) rotate(-7deg)
+  }
+
+  70% {
+    transform: translateY(-7px) rotate(7deg)
+  }
+}
+
+@media(max-width:767px) {
+  .mobile-scroll {
+    overflow-x: auto;
+  }
+}
