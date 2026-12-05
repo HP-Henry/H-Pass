@@ -1,4 +1,4 @@
-export type VaultItem = { id: string; title: string; username: string; password: string; url: string; notes: string };
+export type VaultItem = { id: string; title: string; username?: string; password?: string; url?: string; notes?: string; type?: string; [key: string]: unknown };
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 const toBase64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes));
